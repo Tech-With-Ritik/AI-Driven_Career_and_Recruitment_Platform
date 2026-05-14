@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ page.title }} - Job Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mt-4">
+            <div class="card-body p-5">
+                <h1 class="mb-4 text-primary border-bottom pb-3">{{ page.title }}</h1>
+                <div class="custom-page-content">
+                    {{ page.content|safe }}
+                </div>
+            </div>
+            {% if user.role == 'admin' or user.role == 'recruiter' %}
+            <div class="card-footer text-end text-muted">
+                <small>Last updated: {{ page.updated_at|date:"F d, Y" }}</small>
+                <a href="/admin/jobs/custompage/{{ page.id }}/change/" class="btn btn-sm btn-outline-secondary ms-2" target="_blank">
+                    <i class="fas fa-edit"></i> Edit Page
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

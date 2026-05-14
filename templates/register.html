@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Register - Job Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">
+                    <i class="fas fa-user-plus text-primary"></i> Create Account
+                </h2>
+
+                <form id="registerForm" method="POST" action="{% url 'register' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="first_name" class="form-label">
+                                <i class="fas fa-user"></i> First Name
+                            </label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="last_name" class="form-label">
+                                <i class="fas fa-user"></i> Last Name
+                            </label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-at"></i> Username
+                        </label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label">
+                            <i class="fas fa-user-tag"></i> Role
+                        </label>
+                        <select class="form-control" id="role" name="role" required>
+                            <option value="">Select Role</option>
+                            <option value="seeker">Job Seeker</option>
+                            <option value="recruiter">Recruiter</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+
+                    <!-- Candidate Profile Fields (Hidden by default) -->
+                    <div id="candidateFields" style="display: none;">
+                        <hr>
+                        <h4 class="mb-3">Candidate Details</h4>
+                        
+                        <div class="mb-3">
+                            <label for="phone_number" class="form-label">
+                                <i class="fas fa-phone"></i> Phone Number
+                            </label>
+                            <input type="text" class="form-control" id="phone_number" name="phone_number">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="skills" class="form-label">
+                                <i class="fas fa-tools"></i> Skills
+                            </label>
+                            <textarea class="form-control" id="skills" name="skills" rows="2" placeholder="e.g. Python, Django, React"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="experience" class="form-label">
+                                <i class="fas fa-briefcase"></i> Experience
+                            </label>
+                            <textarea class="form-control" id="experience" name="experience" rows="3" placeholder="Describe your work experience"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="education" class="form-label">
+                                <i class="fas fa-graduation-cap"></i> Education
+                            </label>
+                            <textarea class="form-control" id="education" name="education" rows="2" placeholder="Your educational background"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="resume" class="form-label">
+                                <i class="fas fa-file-pdf"></i> Resume (PDF/Doc)
+                            </label>
+                            <input type="file" class="form-control" id="resume" name="resume">
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-user-plus"></i> Register
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p>Already have an account?
+                        <a href="{% url 'login' %}" class="text-decoration-none">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('role').addEventListener('change', function() {
+    const candidateFields = document.getElementById('candidateFields');
+    if (this.value === 'seeker') {
+        candidateFields.style.display = 'block';
+    } else {
+        candidateFields.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

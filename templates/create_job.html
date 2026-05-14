@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% block title %}Post New Job - Job Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4">
+                    <i class="fas fa-plus-circle text-primary"></i> Post New Job
+                </h2>
+
+                <form id="createJobForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            <i class="fas fa-briefcase"></i> Job Title
+                        </label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">
+                            <i class="fas fa-align-left"></i> Job Description
+                        </label>
+                        <textarea class="form-control" id="description" name="description" rows="5" required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="salary" class="form-label">
+                                <i class="fas fa-dollar-sign"></i> Salary
+                            </label>
+                            <input type="number" class="form-control" id="salary" name="salary" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="location" class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> Location
+                            </label>
+                            <input type="text" class="form-control" id="location" name="location" required>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-paper-plane"></i> Post Job
+                        </button>
+                        <a href="{% url 'recruiter_dashboard' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('createJobForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+
+    // Convert salary to number
+    data.salary = parseInt(data.salary);
+
+    try {
+        const response = await apiCall('/api/jobs/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        const responseData = await response.json();
+
+        if (response.ok) {
+            showAlert('Job posted successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = '/recruiter-dashboard/';
+            }, 1500);
+        } else {
+            let errorMessage = 'Failed to post job: ';
+            if (typeof responseData === 'object') {
+                errorMessage += Object.values(responseData).flat().join(', ');
+            } else {
+                errorMessage += responseData;
+            }
+            showAlert(errorMessage, 'danger');
+        }
+    } catch (error) {
+        showAlert('An error occurred while posting the job', 'danger');
+        console.error('Create job error:', error);
+    }
+});
+</script>
+{% endblock %}
+
+<textarea id="description"
+class="form-control mb-2">
+</textarea>
+
+<input id="salary"
+class="form-control mb-2"
+placeholder="Salary">
+
+<input id="location"
+class="form-control mb-2"
+placeholder="Location">
+
+<button onclick="createJob()"
+class="btn btn-success">
+
+Create Job
+
+</button>
+
+
+<script>
+
+function createJob(){
+
+fetch("/api/jobs/",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json",
+
+Authorization:
+"Bearer "+localStorage.getItem("token")
+
+},
+
+body:JSON.stringify({
+
+title:title.value,
+
+description:description.value,
+
+salary:salary.value,
+
+location:location.value
+
+})
+
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+alert("Job Created")
+
+})
+
+}
+
+</script>
+
+{% endblock %}
